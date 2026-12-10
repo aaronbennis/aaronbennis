@@ -155,6 +155,11 @@ a{color:inherit;text-decoration:none}.nav{height:82px;display:flex;align-items:c
 
 /* Web-optimised graphic design archive with artwork kept at its natural ratio. */
 .graphic-design-grid{columns:4 250px;column-gap:14px}
+.numbered-creative-row{display:flex;flex-wrap:nowrap;gap:14px;overflow-x:auto;overflow-y:hidden;padding:0 0 12px;margin:0 0 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.numbered-creative-row .graphic-gallery-item{flex:0 0 clamp(190px,22vw,280px);width:clamp(190px,22vw,280px);margin:0;scroll-snap-align:start}
+.numbered-creative-row img{display:block;width:100%;height:auto}
+.numbered-creative-row::-webkit-scrollbar{height:7px}
+.numbered-creative-row::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:10px}
 .graphic-gallery-item{break-inside:avoid;margin:0 0 14px;background:#080808;overflow:hidden}
 .graphic-gallery-item img{display:block;width:100%;height:auto;transition:filter .25s ease,transform .35s ease}
 .graphic-gallery-item:hover img,.graphic-gallery-item:focus-within img{filter:brightness(.86);transform:scale(1.012)}
