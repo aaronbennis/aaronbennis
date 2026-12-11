@@ -111,6 +111,17 @@ const openVideoLightbox=({title,type,src,videoId,start=0,poster='',portrait=fals
   close.focus();
 };
 
+document.addEventListener('click',event=>{
+  const link=event.target.closest('.social-post-card a[href*="/status/"]');
+  if(!link)return;
+  const match=link.href.match(/\/status\/(\d+)/);
+  if(!match)return;
+  event.preventDefault();
+  event.stopPropagation();
+  const title=link.closest('.social-post-card')?.querySelector('.social-post-label')?.textContent.trim()||link.textContent.trim()||'Sutton United social media video';
+  openVideoLightbox({title,type:'x',videoId:match[1],portrait:true});
+},true);
+
 document.querySelectorAll('.video-card[href*="youtube.com/watch"]').forEach(card=>{
   card.addEventListener('click',event=>{
     event.preventDefault();
