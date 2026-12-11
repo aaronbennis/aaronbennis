@@ -76,6 +76,14 @@ const openVideoLightbox=({title,type,src,videoId,start=0,poster='',portrait=fals
     iframe.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&controls=1&rel=0&playsinline=1&start=${start}`;
     iframe.className='video-lightbox-media';
     stage.appendChild(iframe);
+  }else if(type==='x'){
+    const iframe=document.createElement('iframe');
+    iframe.title=title||'Sutton United video';
+    iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    iframe.allowFullscreen=true;
+    iframe.src=`https://platform.twitter.com/embed/Tweet.html?id=${encodeURIComponent(videoId)}&theme=dark`;
+    iframe.className='video-lightbox-media';
+    stage.appendChild(iframe);
   }else{
     const video=document.createElement('video');
     video.src=src;
@@ -174,13 +182,18 @@ document.querySelectorAll('.social-post-card .twitter-tweet').forEach(tweet=>{
     const title=tweet.closest('.social-post-card')?.querySelector('.social-post-label')?.textContent.trim()||'Sutton United social media video';
     const poster=source?.poster||socialFallbackPosters[match[1]];
     if(poster)player.style.backgroundImage=`url("${poster}")`;
-    const fallbackPlay=document.createElement('a');
+    const fallbackPlay=document.createElement('button');
     fallbackPlay.className='social-video-play';
-    fallbackPlay.href=link.href;
-    fallbackPlay.target='_blank';
-    fallbackPlay.rel='noopener noreferrer';
-    fallbackPlay.setAttribute('aria-label',`Play ${title} on X`);
+    fallbackPlay.type='button';
+    fallbackPlay.setAttribute('aria-label',`Open ${title}`);
     fallbackPlay.innerHTML='<span aria-hidden="true">▶</span>';
+    fallbackPlay.addEventListener('click',()=>openVideoLightbox({
+      title,
+      type:'x',
+      videoId:match[1],
+      poster,
+      portrait:true
+    }));
     player.append(fallbackPlay);
   };
   if(!source){
